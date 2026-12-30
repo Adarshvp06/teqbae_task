@@ -1,63 +1,70 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:teqbae_task/core/routes/route_names.dart';
 import 'package:teqbae_task/core/routes/route_paths.dart';
-import 'package:teqbae_task/features/auth/view/authentication_screen.dart';
-import 'package:teqbae_task/features/home/view/homescreen.dart';
+import 'package:teqbae_task/features/attendance/presentation/attendance_screen.dart';
+import 'package:teqbae_task/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:teqbae_task/features/dev_tools/presentation/dev_tools_screen.dart';
+import 'package:teqbae_task/features/leave/presentation/leave_form_screen.dart';
+import 'package:teqbae_task/features/leave/presentation/leave_screen.dart';
 import 'package:teqbae_task/features/navigation/view/navigation_screen.dart';
-import 'package:teqbae_task/features/notification/view/notification_screen.dart';
-import 'package:teqbae_task/features/profile/view/profile_screen.dart';
+import 'package:teqbae_task/features/profile/presentation/profile_screen.dart';
 import 'package:teqbae_task/features/splashscreen/view/splash_screen.dart';
 
-final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
-final homeNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'home');
-final notificationNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'notification');
-final profileNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'profile');
-
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
-    navigatorKey: rootNavigatorKey,
+  final router = GoRouter(
     initialLocation: RoutePath.splash,
-    debugLogDiagnostics: true,
+    debugLogDiagnostics: kDebugMode,
     routes: [
       GoRoute(
         path: RoutePath.splash,
         name: RouteNames.splash,
         builder: (context, state) => const SplashScreen(),
       ),
-      GoRoute(
-        path: RoutePath.login,
-        name: RouteNames.login,
-        builder: (context, state) => const AuthenticationScreen(),
-      ),
+      if (kDebugMode)
+        GoRoute(
+          path: RoutePath.devTools,
+          name: RouteNames.devTools,
+          builder: (context, state) => const DevToolsScreen(),
+        ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return NavigationScreen(navigationShell: navigationShell);
-        },
+        builder: (context, state, navigationShell) =>
+            NavigationScreen(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
-            navigatorKey: homeNavigatorKey,
             routes: [
               GoRoute(
-                path: RoutePath.home,
-                name: RouteNames.home,
-                builder: (context, state) => const HomeScreen(),
+                path: RoutePath.dashboard,
+                name: RouteNames.dashboard,
+                builder: (context, state) => const DashboardScreen(),
+                routes: [
+                  GoRoute(
+                    path: RoutePath.attendance,
+                    name: RouteNames.attendance,
+                    builder: (context, state) => const AttendanceScreen(),
+                  ),
+                ],
               ),
             ],
           ),
           StatefulShellBranch(
-            navigatorKey: notificationNavigatorKey,
             routes: [
               GoRoute(
-                path: RoutePath.notification,
-                name: RouteNames.notification,
-                builder: (context, state) => const NotificationScreen(),
+                path: RoutePath.leave,
+                name: RouteNames.leave,
+                builder: (context, state) => const LeaveScreen(),
+                routes: [
+                  GoRoute(
+                    path: RoutePath.applyLeave,
+                    name: RouteNames.applyLeave,
+                    builder: (context, state) => const LeaveFormScreen(),
+                  ),
+                ],
               ),
             ],
           ),
           StatefulShellBranch(
-            navigatorKey: profileNavigatorKey,
             routes: [
               GoRoute(
                 path: RoutePath.profile,
@@ -70,4 +77,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });

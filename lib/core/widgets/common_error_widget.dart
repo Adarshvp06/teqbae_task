@@ -23,6 +23,7 @@ class CommonErrorWidget extends StatelessWidget {
       case ExceptionType.notFound:
         return Icons.search_off_rounded;
       case ExceptionType.validation:
+      case ExceptionType.conflict:
         return Icons.error_outline_rounded;
       case ExceptionType.server:
         return Icons.dns_rounded;
@@ -36,17 +37,19 @@ class CommonErrorWidget extends StatelessWidget {
   String _getTitle(ExceptionType type) {
     switch (type) {
       case ExceptionType.network:
-        return 'Network Error';
+        return 'Cannot Connect';
       case ExceptionType.timeout:
-        return 'Connection Timeout';
+        return 'Server Not Responding';
       case ExceptionType.unauthorized:
         return 'Access Denied';
       case ExceptionType.notFound:
-        return 'Not Found';
+        return 'Service Not Found';
       case ExceptionType.validation:
-        return 'Validation Error';
+        return 'Details Not Accepted';
+      case ExceptionType.conflict:
+        return 'Not Accepted';
       case ExceptionType.server:
-        return 'Server Error';
+        return 'Server Problem';
       case ExceptionType.cancel:
         return 'Request Cancelled';
       default:
@@ -80,7 +83,6 @@ class CommonErrorWidget extends StatelessWidget {
           textAlign: TextAlign.center,
           style: context.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
-            color: Colors.black87,
           ),
         ),
         gapSmall,
@@ -97,9 +99,15 @@ class CommonErrorWidget extends StatelessWidget {
 
         if (onRetry != null) ...[
           gapLarge,
-        
-        CommonButton(buttonLoading: false, text: 'Retry', onPressed: (){})
-        ] 
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: paddingXL),
+            child: CommonButton(
+              buttonLoading: false,
+              text: 'Retry',
+              onPressed: onRetry!,
+            ),
+          ),
+        ],
       ],
     );
   }

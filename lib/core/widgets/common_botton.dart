@@ -31,7 +31,6 @@ enum ButtonType {
 
 class CommonButton extends StatelessWidget {
   const CommonButton({
-    this.aspectRatio = 317 / 47,
     this.icon,
     super.key,
     required this.buttonLoading,
@@ -42,7 +41,7 @@ class CommonButton extends StatelessWidget {
     this.textColor,
     this.backgroundColor,
     this.buttonType = ButtonType.filled,
-    this.padding = const EdgeInsets.symmetric(horizontal: 20, vertical: paddingLarge),
+    this.padding = buttonPadding,
     this.fontSize,
     this.borderRadius,
     this.gradient,
@@ -61,7 +60,6 @@ class CommonButton extends StatelessWidget {
   final bool expanded;
   final Widget? icon;
   final ButtonType buttonType;
-  final double aspectRatio;
   final double? fontSize;
   final double? borderRadius;
   final Gradient? gradient;
@@ -75,8 +73,8 @@ class CommonButton extends StatelessWidget {
 
     Widget button = Builder(
       builder: (context) {
-        final buttonChild = AspectRatio(
-          aspectRatio: aspectRatio,
+        final buttonChild = ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: buttonHeight),
           child: Container(
             decoration: BoxDecoration(
               border: buttonType.border(context, customBorderColor),
@@ -102,8 +100,8 @@ class CommonButton extends StatelessWidget {
                         onPressed();
                       },
                 child: Container(
-                  width: double.infinity,
-                  height: double.infinity,
+                  constraints: const BoxConstraints(minHeight: buttonHeight),
+                  padding: padding,
                   alignment: Alignment.center,
                   child: Builder(
                     builder: (context) {

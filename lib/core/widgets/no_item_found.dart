@@ -19,10 +19,12 @@ class NoItemFound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: paddingXXL),
+        padding: const EdgeInsets.symmetric(
+          horizontal: paddingLarge,
+          vertical: paddingXL,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
@@ -41,7 +43,9 @@ class NoItemFound extends StatelessWidget {
             gapLarge,
             Text(
               title,
-              style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+              style: context.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
               textAlign: TextAlign.center,
             ),
             gap,
@@ -61,14 +65,13 @@ class NoItemFound extends StatelessWidget {
                   Icon(
                     Icons.keyboard_arrow_down_rounded,
                     size: 18.sp,
-                    color: AppColors.primaryColor.withValues(alpha: opacityLow),
+                    color: AppColors.primaryColor,
                   ),
                   gapSmall,
-                  Text(
-                    "Pull down to refresh",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: AppColors.primaryColor.withValues(alpha: opacityMedium),
-                      letterSpacing: 0.2,
+                  Flexible(
+                    child: Text(
+                      "Pull down to refresh",
+                      style: context.textTheme.bodySmall,
                     ),
                   ),
                 ],

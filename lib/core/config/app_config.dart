@@ -1,38 +1,19 @@
-enum AppEnv { local, staging, prod }
-
+/// Build-time configuration, supplied with `--dart-define`.
 class AppConfig {
-  static late AppEnv _environment;
+  AppConfig._();
 
-  static void initialize() {
-    const env = String.fromEnvironment('ENV', defaultValue: 'staging');
+  /// `10.0.2.2` is how the Android emulator reaches the host computer.
+  /// Override it for a real device or an ngrok tunnel:
+  /// `flutter run --dart-define=API_BASE_URL=https://example.ngrok-free.app`
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:8080',
+  );
 
-    switch (env) {
-      case 'staging':
-        _environment = AppEnv.staging;
-        break;
-      case 'prod':
-        _environment = AppEnv.prod;
-        break;
-      default:
-        _environment = AppEnv.local;
-    }
-  }
-
-  static AppEnv get environment => _environment;
-
-  static String get baseUrl {
-    switch (_environment) {
-      case AppEnv.staging:
-        return '';
-      case AppEnv.prod: 
-        return '';
-      case AppEnv.local:
-        return '';
-    }
-  }
-
-  static bool get isLocal => _environment == AppEnv.local;
-  static bool get isStaging => _environment == AppEnv.staging;
-  static bool get isProd => _environment == AppEnv.prod;
-  static String get googleMapsApiKey => const String.fromEnvironment('GOOGLE_MAPS_API_KEY');
+  /// The one preconfigured employee, as login is outside the assignment. To run
+  /// as someone added by HR: `--dart-define=EMPLOYEE_ID=EMP-2`
+  static const String employeeId = String.fromEnvironment(
+    'EMPLOYEE_ID',
+    defaultValue: 'EMP-1042',
+  );
 }

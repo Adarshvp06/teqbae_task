@@ -11,13 +11,15 @@ class AppColors {
   // static final Color inputHint = Colors.grey.shade400;
   // static final Color textColor = Colors.grey.shade600;
 
-  static const Color primaryColor = Colors.orange;
+  static const Color primaryColor = Color(0xFFD81B60);
   static final Color fillColor = primaryColor.withValues(alpha: opacityLow);
   static final Color dividerColor = Colors.grey.shade300;
 
+  static const Color cardDark = Color(0xFF2A2A2A);
+
   // --- Light Theme Colors ---
-  static const Color backgroundLight = Color(0xFFF5F7FA);
-  static const Color surfaceLight = Color(0xFFF5F7FA);
+  static const Color backgroundLight = Colors.white;
+  static const Color surfaceLight = Colors.white;
   static const Color onPrimaryLight = Colors.white;
   static const Color onSurfaceLight = Colors.black;
   static final Color textSecondaryLight = Colors.black;
@@ -39,6 +41,21 @@ class AppColors {
   static const Color error = Colors.redAccent;
   static final Color success = Colors.green.shade600;
   static final Color warning = Colors.amber.shade600;
+
+  static const Color checkIn = Color(0xFF15803D);
+  static const Color checkOut = Color(0xFFC62828);
+
+  /// Marks what is selected.
+  static const Gradient accentGradient = LinearGradient(
+    colors: [Color(0xFFE91E63), Color(0xFFC62828)],
+  );
+
+  /// The app icon's background, also used by the splash screen.
+  static const Gradient brandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFE91E63), Color(0xFFC62828)],
+  );
 
   static Gradient linearGradient = LinearGradient(
     colors: [

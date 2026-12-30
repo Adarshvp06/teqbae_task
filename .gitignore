@@ -43,3 +43,20 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets. None are needed to run this project, so these only prevent accidents.
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+ngrok.yml
+
+# Local data and build results
+*.db
+*.apk
+*.aab
+.claude/settings.local.json

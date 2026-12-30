@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 315 degrees runs from the top left to the bottom right. -->
+    <gradient
+        android:angle="315"
+        android:startColor="#E91E63"
+        android:endColor="#C62828" />
+</shape>

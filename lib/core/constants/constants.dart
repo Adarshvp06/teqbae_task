@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -18,6 +17,11 @@ const gapSmall = Gap(paddingSmall);
 const gapTiny = Gap(paddingTiny);
 
 const double defaultBorderRadius = 12;
+
+/// Every button in the app has this height and padding.
+const double buttonHeight = 52;
+const buttonPadding = EdgeInsets.symmetric(horizontal: 20, vertical: 14);
+
 const double largeBorderRadius = 24;
 
 const List<BoxShadow> appShadow = [
@@ -41,4 +45,3 @@ const double opacityStrong = 0.6;
 const double opacityHigh = 0.8;
 
 const Duration splashScreenDelay = Duration(seconds: 2);
-

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:teqbae_task/core/constants/constants.dart';
 import 'package:teqbae_task/core/constants/app_colors.dart';
 import 'package:teqbae_task/core/theme/app_text_theme.dart';
+import 'package:teqbae_task/gen/fonts.gen.dart';
 
 class AppTheme {
   AppTheme._();
@@ -11,9 +12,40 @@ class AppTheme {
   static ThemeData get light => _lightTheme;
   static ThemeData get dark => _darkTheme;
 
+  /// One rectangular shape, height and padding for every button.
+  static final _buttonShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(defaultBorderRadius),
+  );
+  static const _buttonSize = Size(64, buttonHeight);
+
+  static final _filledButtonTheme = FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      shape: _buttonShape,
+      minimumSize: _buttonSize,
+      padding: buttonPadding,
+    ),
+  );
+  static final _outlinedButtonTheme = OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      shape: _buttonShape,
+      minimumSize: _buttonSize,
+      padding: buttonPadding,
+    ),
+  );
+  static final _textButtonTheme = TextButtonThemeData(
+    style: TextButton.styleFrom(
+      shape: _buttonShape,
+      minimumSize: _buttonSize,
+      padding: buttonPadding,
+    ),
+  );
+  static final _iconButtonTheme = IconButtonThemeData(
+    style: IconButton.styleFrom(shape: _buttonShape),
+  );
+
   static final ThemeData _lightTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Inter',
+    fontFamily: FontFamily.inter,
     scaffoldBackgroundColor: AppColors.backgroundLight,
 
     colorScheme: ColorScheme.light(
@@ -22,6 +54,9 @@ class AppTheme {
       surface: AppColors.surfaceLight,
       onSurface: AppColors.onSurfaceLight,
       secondary: AppColors.textSecondaryLight,
+      // Selected chips, such as the leave type.
+      secondaryContainer: AppColors.primaryColor,
+      onSecondaryContainer: Colors.white,
     ),
 
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -40,6 +75,11 @@ class AppTheme {
     ),
 
     textTheme: AppTextTheme.lightTextTheme,
+
+    filledButtonTheme: _filledButtonTheme,
+    outlinedButtonTheme: _outlinedButtonTheme,
+    textButtonTheme: _textButtonTheme,
+    iconButtonTheme: _iconButtonTheme,
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -79,7 +119,7 @@ class AppTheme {
   // ==================== DARK THEME ====================
   static final ThemeData _darkTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Inter',
+    fontFamily: FontFamily.inter,
     scaffoldBackgroundColor: AppColors.backgroundDark,
 
     colorScheme: ColorScheme.dark(
@@ -88,6 +128,9 @@ class AppTheme {
       surface: AppColors.surfaceDark,
       onSurface: AppColors.onSurfaceDark,
       secondary: AppColors.textSecondaryDark,
+      // Selected chips, such as the leave type.
+      secondaryContainer: AppColors.primaryColor,
+      onSecondaryContainer: Colors.white,
     ),
 
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -106,6 +149,11 @@ class AppTheme {
     ),
 
     textTheme: AppTextTheme.darkTextTheme,
+
+    filledButtonTheme: _filledButtonTheme,
+    outlinedButtonTheme: _outlinedButtonTheme,
+    textButtonTheme: _textButtonTheme,
+    iconButtonTheme: _iconButtonTheme,
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
